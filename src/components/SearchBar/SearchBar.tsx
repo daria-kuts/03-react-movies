@@ -8,11 +8,9 @@ interface SearchBarProps {
 
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = (formData: FormData) => {
 
-    const form = e.currentTarget;
-    const query = (form.elements.namedItem("query") as HTMLInputElement).value;
+    const query = formData.get("query") as string;
 
     if (!query.trim()) {
       toast.error("Please enter your search query.");
@@ -20,7 +18,7 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
     }
 
     onSubmit(query.trim());
-    form.reset();
+  
   };
 
      return (
@@ -34,7 +32,7 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
  >
  Powered by TMDB
  </a>
- <form className={styles.form} onSubmit = {handleSubmit}>
+ <form className={styles.form} action = {handleSubmit}>
  <input
  className={styles.input}
  type="text"
